@@ -51,7 +51,7 @@ const generateFakePhone = () => {
     const accountInfo = await getBy(driver, el.accountInfoText).getText()
     assert.strictEqual(accountInfo, 'ENTER ACCOUNT INFORMATION')
 
-    // Fill in account information
+    // Fill in Account Information
     await getBy(driver, el.genderMaleRadio).click()
     await getBy(driver, el.passwordField).sendKeys(fakePassword)
     await getBy(driver, el.daysSelect).sendKeys('10')
@@ -62,7 +62,7 @@ const generateFakePhone = () => {
     const addressInfo = await getBy(driver, el.addressInfoText).getText()
     assert.strictEqual(addressInfo, 'ADDRESS INFORMATION')
 
-    // Fill in address information
+    // Fill in Address Information
     await getBy(driver, el.firstName).sendKeys(firstName)
     await getBy(driver, el.lastName).sendKeys(lastName)
     await getBy(driver, el.address).sendKeys(fakeAddress)
@@ -89,9 +89,11 @@ const generateFakePhone = () => {
 
     // Log back in using the same credentials
     await getBy(driver, el.signupLoginLink).click()
+
     // Assert: "Login to your account"
     const loginHeader = await getBy(driver, el.loginToYourAccountText).getText()
     assert.strictEqual(loginHeader, 'Login to your account')
+
     // Fill in login credentials
     await getBy(driver, el.emailLoginField).sendKeys(fakeEmail)
     await getBy(driver, el.passwordLoginField).sendKeys(fakePassword)
@@ -110,8 +112,8 @@ const generateFakePhone = () => {
       email: fakeEmail,
       password: fakePassword
     }
-
     fs.writeFileSync('user-data.json', JSON.stringify(userData, null, 2))
+
     console.log('✅ Passed: Registration and Login successful')
     console.log('✅ User data saved to user-data.json')
 
